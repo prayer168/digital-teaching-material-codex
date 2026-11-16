@@ -141,7 +141,7 @@ GitHub Pages：https://prayer168.github.io/light-shadow-inquiry/
 
 ```powershell
 cd "$env:USERPROFILE\.codex\skills\digital-teaching-material-codex"
-powershell -ExecutionPolicy Bypass -File .\scripts\publish-skill.ps1 -Message "描述這次修改"
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-skill.ps1 -ConfirmPublish -Message "描述這次修改"
 ```
 
 這個腳本會：
@@ -149,7 +149,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-skill.ps1 -Message "�
 1. 驗證 skill 格式。
 2. commit 本地變更。
 3. push 到 GitHub repo。
-4. 安裝或更新本地 `post-commit` hook，讓後續 commit 自動嘗試 push。
+4. 明確指定 `-InstallAutoPushHook` 時，才安裝本地 `post-commit` hook。
 
 目前遠端 repo：
 
@@ -163,4 +163,4 @@ https://github.com/prayer168/digital-teaching-material-codex
 - 若教材需要 Vite/npm build，請暫時複製到 `C:\dev\<projectName>` 進行 install/build，再把原始碼同步回 D:。
 - 每次部署前都要確認沒有 placeholder、範例題或待補內容。
 - 每次部署前都要確認社群預覽圖尺寸、Open Graph meta 標籤和 GitHub Pages 絕對網址正確。
-- 修改 skill 後要同步到 GitHub，避免本地與遠端版本不一致。
+- 使用者要求同步技能時，驗證完成後再同步至對應 GitHub repo。

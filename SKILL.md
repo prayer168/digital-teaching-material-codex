@@ -36,6 +36,12 @@ description: >-
 - 不使用工作編號、日期流水號或無法辨識主題的名稱作為新 repository 名稱。
 - 除非使用者明確要求，不把新教材部署為無關舊 repo 的子資料夾。
 
+## 教材同步與部署範圍
+
+- 修訂或驗證教材時，依使用者指定的範圍執行 GitHub repo 建立、Pages 設定或公開推送。
+- 建立 repo 或啟用 Pages 前，核對擁有者、repo 名稱、可見性、分支、來源路徑與公開網址。
+- 從暫存資料夾同步回教材資料夾前，核對目的地與檔案清單，排除 `node_modules`、`dist`、`.git` 及開發日誌。重跑前檢查預期結果是否已存在，失敗時回報最後完成的步驟。
+
 ## 執行流程
 
 ### 1. 盤點現況與建立學習契約
@@ -116,7 +122,7 @@ description: >-
 2. 確認 `agents/openai.yaml` 與觸發描述一致。
 3. 使用 UTF-8 執行 Skill Creator 的 `quick_validate.py`。
 4. 執行至少一項 reference 路由與關鍵規則抽查。
-5. GitHub CLI 已登入時，在同一回合把本機與 `prayer168/digital-teaching-material-codex` 同步。
+5. 使用者要求發布或同步此技能包時，確認目標為 `prayer168/digital-teaching-material-codex`，再使用 `scripts/publish-skill.ps1 -ConfirmPublish`。僅在使用者另行要求自動推送時，加上 `-InstallAutoPushHook`。
 
 ## 避免事項
 

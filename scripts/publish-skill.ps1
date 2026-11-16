@@ -1,6 +1,8 @@
 param(
   [string]$Message = "Update digital teaching material skill",
-  [string]$GitHubUser = "prayer168"
+  [string]$GitHubUser = "prayer168",
+  [switch]$ConfirmPublish,
+  [switch]$InstallAutoPushHook
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,12 +28,20 @@ git push
 
 Push-Location $skillDir
 try {
+  $env:PYTHONUTF8 = "1"
+  python $quickValidate $skillDir | Out-Host
+  if ($LASTEXITCODE -ne 0) {
+    throw "Skill validation failed."
+  }
+
+  if (-not $ConfirmPublish) {
+    Write-Host "Validation completed. Refusing to publish without -ConfirmPublish."
+    exit 0
+  }
+
   if (-not (Test-Path -LiteralPath ".git")) {
     git init -b main | Out-Host
   }
-
-  $env:PYTHONUTF8 = "1"
-  python $quickValidate $skillDir | Out-Host
 
   $status = git status --porcelain
   if (-not $status) {
@@ -55,7 +65,11 @@ try {
     git push | Out-Host
   }
 
-  Install-AutoPushHook
+  if ($InstallAutoPushHook) {
+    Install-AutoPushHook
+  } else {
+    Write-Host "Auto-push hook not installed. Pass -InstallAutoPushHook only after explicit confirmation."
+  }
 } finally {
   Pop-Location
 }
