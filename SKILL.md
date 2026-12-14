@@ -1,5 +1,7 @@
 ---
 name: digital-teaching-material-codex
+metadata:
+  version: 1.0.0
 description: >-
   Build, complete, revise, verify, publish, and share accurate interactive digital teaching materials for any subject, grade, or lesson structure. Use when Codex must turn an HTML/Vite/CSS/JS scaffold or existing lesson into classroom-ready教材; research factual content; create precise instructional visuals, animations, simulations, quizzes, or interactions; verify desktop/tablet/mobile behavior; document evidence; version or deploy the project; or when the user says「收工」to trigger the complete GitHub Pages, social-preview thumbnail, and bilingual Facebook-post handoff workflow.
 ---
